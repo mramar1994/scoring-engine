@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — Scoring Engine</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="center-screen">
+    <form class="auth-card" id="loginForm">
+      <h1>Scoring Engine</h1>
+      <p class="sub">Sign in to start scoring</p>
+      <label>
+        Name
+        <input id="name" placeholder="Your name" required autofocus />
+      </label>
+      <button type="submit">Continue</button>
+    </form>
+  </main>
+  <script type="module">
+    import { setUser, getUser } from "/js/session.js";
+    if (getUser()) window.location.href = "/";
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      if (!name) return;
+      setUser(name);
+      window.location.href = "/";
+    });
+  </script>
+</body>
+</html>

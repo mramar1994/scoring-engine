@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cricket — Scoring Engine</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section id="setup" class="panel">
+      <h2>New match</h2>
+      <label>Team A <input id="teamA" placeholder="Team A" /></label>
+      <label>Team B <input id="teamB" placeholder="Team B" /></label>
+      <label>Overs per innings <input id="overs" type="number" value="20" min="1" max="50" /></label>
+      <button id="startBtn">Start match</button>
+    </section>
+
+    <section id="live" class="panel hidden">
+      <div class="scoreboard">
+        <div class="side">
+          <div class="name" id="battingTeam">Team A</div>
+          <div class="games">Innings <span id="innings">1</span></div>
+          <div class="score"><span id="runs">0</span>/<span id="wickets">0</span></div>
+          <div class="serve">Overs <span id="oversDisplay">0.0</span></div>
+        </div>
+        <div class="side">
+          <div class="name">Status</div>
+          <div class="games" id="targetBox">Target: <span id="target">—</span></div>
+          <div class="score" id="status" style="font-size:22px">live</div>
+        </div>
+      </div>
+
+      <h3>Runs</h3>
+      <div class="row">
+        <button class="secondary" data-runs="0">0</button>
+        <button class="secondary" data-runs="1">1</button>
+        <button class="secondary" data-runs="2">2</button>
+        <button class="secondary" data-runs="3">3</button>
+        <button class="secondary" data-runs="4">4</button>
+        <button class="secondary" data-runs="6">6</button>
+      </div>
+      <h3>Extras</h3>
+      <div class="row">
+        <button class="secondary" data-extra="wide">Wide</button>
+        <button class="secondary" data-extra="noball">No ball</button>
+        <button class="secondary" data-extra="bye">Bye</button>
+        <button class="secondary" data-extra="legbye">Leg bye</button>
+      </div>
+      <h3>Wicket</h3>
+      <div class="row">
+        <button id="wicketBtn" class="danger">Out</button>
+      </div>
+
+      <h3>Ball by ball</h3>
+      <ol id="ballLog" class="log"></ol>
+    </section>
+  </main>
+  <script type="module">
+    import { requireLogin, renderTopbar } from "/js/session.js";
+    if (requireLogin()) renderTopbar({ brand: "Cricket" });
+  </script>
+  <script src="cricket.js"></script>
+</body>
+</html>

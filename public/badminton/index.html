@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Badminton — Scoring Engine</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section id="setup" class="panel">
+      <h2>New match</h2>
+      <label>Player A <input id="playerA" placeholder="Player A" /></label>
+      <label>Player B <input id="playerB" placeholder="Player B" /></label>
+      <label>Games to win <input id="gamesToWin" type="number" value="2" min="1" max="3" /></label>
+      <label>Points per game <input id="target" type="number" value="21" min="5" max="31" /></label>
+      <button id="startBtn">Start match</button>
+    </section>
+
+    <section id="live" class="panel hidden">
+      <div class="scoreboard">
+        <div class="side">
+          <div class="name" id="nameA">Player A</div>
+          <div class="games">Games <span id="gamesA">0</span></div>
+          <div class="score" id="scoreA">0</div>
+          <div class="serve hidden" id="serveA">serving</div>
+          <button class="point" data-winner="a">Point</button>
+        </div>
+        <div class="side">
+          <div class="name" id="nameB">Player B</div>
+          <div class="games">Games <span id="gamesB">0</span></div>
+          <div class="score" id="scoreB">0</div>
+          <div class="serve hidden" id="serveB">serving</div>
+          <button class="point" data-winner="b">Point</button>
+        </div>
+      </div>
+      <div class="status" id="status">live</div>
+    </section>
+  </main>
+  <script type="module">
+    import { requireLogin, renderTopbar } from "/js/session.js";
+    if (requireLogin()) renderTopbar({ brand: "Badminton" });
+  </script>
+  <script src="badminton.js"></script>
+</body>
+</html>

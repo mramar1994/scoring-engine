@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scoring Engine</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1 style="margin:16px 0 4px;font-size:22px">Pick a sport</h1>
+    <p style="margin:0 0 20px;color:var(--text-muted);font-size:14px">Each sport is independent. Scores are saved separately.</p>
+    <div class="grid">
+      <a class="card" href="/cricket/">
+        <h2>Cricket</h2>
+        <p>Overs based matches with ball by ball scoring.</p>
+      </a>
+      <a class="card" href="/badminton/">
+        <h2>Badminton</h2>
+        <p>Rally scoring, best of three games to twenty one.</p>
+      </a>
+      <a class="card" href="/tabletennis/">
+        <h2>Table Tennis</h2>
+        <p>Best of five or seven games to eleven.</p>
+      </a>
+    </div>
+  </main>
+  <script type="module">
+    import { requireLogin, renderTopbar } from "/js/session.js";
+    if (requireLogin()) renderTopbar({ brand: "Scoring Engine", back: null });
+  </script>
+</body>
+</html>
